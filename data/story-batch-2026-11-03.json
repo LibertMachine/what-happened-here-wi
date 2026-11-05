@@ -1,0 +1,63 @@
+[
+  {
+    "title": "Cheyenne Valley Became a Black Farming Community",
+    "year": "1848",
+    "location": "Cheyenne Valley, Town of Forest, Vernon County — approximate area pin",
+    "lat": 43.78,
+    "lng": -90.92,
+    "category": "Local History",
+    "summary": "Beginning in 1848, Black settlers built a rural farming community in Cheyenne Valley in Vernon County. The community endured for generations, and residents sent soldiers to fight for the Union during the Civil War.",
+    "source": "Wisconsin Historical Society — Cultural Resource Management Plan, Settlement chapter",
+    "sourceUrl": "https://www.wisconsinhistory.org/pdfs/cms/WI%20SHPO%20CRMP%20Volume%201%20Settlement.pdf",
+    "locationAccuracy": "approximate"
+  },
+  {
+    "title": "Hmong Families Built New Communities Across Wisconsin",
+    "year": "1975",
+    "location": "La Crosse, Wisconsin — one of Wisconsin’s largest Hmong communities",
+    "lat": 43.8135,
+    "lng": -91.2519,
+    "category": "Local History",
+    "summary": "After the Vietnam War ended in 1975, Hmong refugees began rebuilding their lives in Wisconsin. La Crosse became one of the state’s major Hmong communities, alongside Sheboygan, Green Bay, Wausau and Milwaukee.",
+    "source": "Wisconsin Historical Society — 20th Century Immigration",
+    "sourceUrl": "https://legacy.wisconsinhistory.org/Records/Article/CS430",
+    "locationAccuracy": "approximate"
+  },
+  {
+    "title": "Milwaukee Hosted a Pivotal Women’s Suffrage Convention",
+    "year": "1869",
+    "location": "Milwaukee, Wisconsin",
+    "lat": 43.0389,
+    "lng": -87.9065,
+    "category": "Local History",
+    "summary": "In 1869, suffragist Laura Ross Wolcott helped organize a women’s rights convention in Milwaukee. The gathering helped launch the Wisconsin Woman Suffrage Association and an organized campaign for women’s political rights in the state.",
+    "source": "Wisconsin Historical Society — The Woman’s Suffrage Movement",
+    "sourceUrl": "https://legacy.wisconsinhistory.org/Records/Article/CS419",
+    "locationAccuracy": "approximate"
+  },
+  {
+    "title": "Milwaukee Volunteers Rescued the Crew of the Tanner",
+    "year": "1875",
+    "location": "Milwaukee outer harbor, Lake Michigan",
+    "lat": 43.025,
+    "lng": -87.88,
+    "category": "Maritime History",
+    "markerType": "maritime",
+    "summary": "A September 1875 storm drove the barque Tanner onto Milwaukee’s harbor piers. Six local volunteers devised a way to reach the stranded crew and were awarded lifesaving medals; the wreck also highlighted the need for equipped rescue stations along Wisconsin’s Great Lakes shoreline.",
+    "source": "Wisconsin 101 — Lifesaving Medal story, Wisconsin Historical Society",
+    "sourceUrl": "https://wi101.wisc.edu/object-history-lifesaving-medal/",
+    "locationAccuracy": "approximate landmark"
+  },
+  {
+    "title": "John Fox Potter’s Giant Bowie Knife Became a Symbol of Antislavery Defiance",
+    "year": "1860",
+    "location": "East Troy, Wisconsin — Potter’s former home",
+    "lat": 42.7856,
+    "lng": -88.4051,
+    "category": "Local History",
+    "summary": "After Wisconsin Congressman John Fox Potter refused to back down from a pro-slavery colleague’s challenge to a duel, he proposed fighting with bowie knives to expose the barbarity of dueling. Supporters later gave him a six-foot, 32-pound knife; Potter kept it at his East Troy home until his death.",
+    "source": "Wisconsin 101 — John Fox Potter’s “Monster Knife”",
+    "sourceUrl": "https://wi101.wisc.edu/john-fox-potters-monster-knife/",
+    "locationAccuracy": "approximate"
+  }
+]

@@ -11,7 +11,10 @@
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   />
 
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/vendor/MarkerCluster.css" />
+  <link rel="stylesheet" href="css/vendor/MarkerCluster.Default.css" />
+
+  <link rel="stylesheet" href="css/style.css?v=8" />
 </head>
 
 <body>
@@ -103,11 +106,22 @@
     >
       Outdoors
     </button>
+
+      <button
+        class="story-type-btn"
+        data-marker-type="maritime"
+      >
+        Maritime
+      </button>
     
+      <button class="story-type-btn" data-marker-type="sports">
+        Sports
+      </button>
     </div>
   </div>
   
   <div class="category-controls">
+    <button class="category-btn" data-category="Native American History">Native American History</button>
 
     <button
       class="category-btn active"
@@ -144,6 +158,13 @@
       Early History
     </button>
 
+    <button
+      class="category-btn"
+      data-category="Maritime History"
+    >
+      Maritime History
+    </button>
+
 
 
   </div>
@@ -155,6 +176,7 @@
 </section>
 
     <section class="map-section">
+      <p class="map-hint">Tap a numbered cluster to zoom in. Individual story pins appear as you get closer.</p>
       <div id="map"></div>
     </section>
 
@@ -266,7 +288,9 @@
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
   </script>
 
-  <script src="js/app.js?v=4"></script>
+
+  <script src="js/vendor/leaflet.markercluster-1.5.3.js"></script>
+  <script src="js/app.js?v=11"></script>
 
 </body>
 </html>

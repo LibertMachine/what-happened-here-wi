@@ -224,6 +224,37 @@ main {
   background: #1c1b17;
 }
 
+.map-hint {
+  margin: 0;
+  padding: 10px 16px;
+  background: #f4efe4;
+  color: #554d40;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.story-cluster-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.story-cluster-count {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #8f2f2f;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
 /* Leaflet tweaks */
 
 .leaflet-control-zoom a {
@@ -967,6 +998,14 @@ main {
   color: #ffffff;
 }
 
+/* MARITIME */
+
+.story-type-btn[data-marker-type="maritime"].active {
+  background: #073b66;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
 /* HUNTING + OUTDOORS */
 
 .story-type-btn[data-marker-type="outdoors"].active {
@@ -999,4 +1038,31 @@ main {
     rotate(90deg)
     translateY(2px);
 
+}
+
+/* Distinct marker colors keep maritime and sports stories easy to scan. */
+.story-marker-maritime { background: #073b66; border-color: #ffffff; }
+.story-marker-sports { background: #6938a5; border-color: #ffffff; }
+.category-controls[hidden] { display: none; }
+
+/* Native American and Indigenous history story pins */
+.story-marker-native { background: #237A45; border-color: #ffffff; }
+
+/* Cluster slices represent the proportions of currently visible stories. */
+.story-cluster-ring {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(0,0,0,.42);
+}
+.story-cluster-ring .story-cluster-count {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255,255,255,.8);
+  background: #30282a;
+  box-shadow: none;
+  font-size: .8rem;
 }

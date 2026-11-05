@@ -1,0 +1,1 @@
+Cluster rings now show each visible story type in proportion to its story count. Counts and colors refresh with filters, including stories that share coordinates. White border and dark center keep counts readable. Pin colors are preserved. Syntax and focused cluster logic checks passed; browser appearance was not tested.

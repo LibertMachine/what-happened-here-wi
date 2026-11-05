@@ -1,21 +1,98 @@
+let events = [];
+
+const eventMarkers = [];
+
+function storyIconType(story) {
+  return ["Native American History", "Indigenous History"].includes(story.category)
+    ? "native"
+    : (story.markerType || "history");
+}
+
+function clusterAppearance(markers) {
+  const colors = {
+    history: "#9b1c1f", water: "#1f5f8b", maritime: "#073b66",
+    outdoors: "#ff6700", sports: "#6938a5", native: "#237A45"
+  };
+  const counts = {};
+  markers.forEach(marker => {
+    (marker.stories || []).filter(story => story.isVisible !== false).forEach(story => {
+      const type = storyIconType(story);
+      counts[type] = (counts[type] || 0) + 1;
+    });
+  });
+  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+  let cursor = 0;
+  const parts = Object.keys(colors).filter(type => counts[type]).map(type => {
+    const start = cursor;
+    cursor += counts[type] / total * 100;
+    return `${colors[type]} ${start}% ${cursor}%`;
+  });
+  const label = Object.keys(counts).map(type => `${counts[type]} ${type === "native" ? "Native American History" : type}`).join(", ");
+  return { total, background: parts.length ? `conic-gradient(${parts.join(", ")})` : colors.history, label };
+}
+
+function makeStoryIcon(markerType) {
+return L.divIcon({
+  className: "story-marker-wrapper",
+  html: `
+    <div class="story-marker story-marker-${markerType}">
+      <span class="story-marker-question">?</span>
+    </div>
+  `,
+  iconSize: [28, 36],
+  iconAnchor: [14, 36],
+  popupAnchor: [0, -34]
+});
+}
+
 console.log("What Happened Here JS loaded!");
 
 const map = L.map("map").setView([44.5, -89.5], 7);
 
 L.tileLayer(
-  "https://tiles.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   {
     maxZoom: 20,
     attribution:
-      '&copy; OpenStreetMap contributors &copy; CARTO'
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
   }
 ).addTo(map);
 
-let events = [];
+const clusteringAvailable = typeof L.markerClusterGroup === "function";
+const markerClusterGroup = (
+  clusteringAvailable
+    ? L.markerClusterGroup({
+        chunkedLoading: true,
+        maxClusterRadius: 48,
+        disableClusteringAtZoom: 15,
+        showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+        spiderfyOnMaxZoom: true,
+        removeOutsideVisibleBounds: true,
+        iconCreateFunction(cluster) {
+          const appearance = clusterAppearance(cluster.getAllChildMarkers());
+          return L.divIcon({
+            className: "story-cluster-wrapper",
+            html: `<span class="story-cluster-ring" style="background:${appearance.background}" role="img" aria-label="${appearance.total} stories: ${appearance.label}" title="${appearance.total} stories: ${appearance.label}"><span class="story-cluster-count">${appearance.total}</span></span>`,
+            iconSize: [46, 46],
+            iconAnchor: [23, 23]
+          });
+        },
+        chunkProgress(processed, total) {
+  if (processed === total) {
+    setTimeout(() => updateVisibleEvents(), 0);
+  }
+}
+      })
+    : L.layerGroup()
+).addTo(map);
 
-const eventMarkers = [];
+
 
 async function loadEvents() {
+  const storyCount = document.getElementById("storyCount");
+  storyCount.textContent = "Loading Wisconsin history stories…";
+
   try {
     const response = await fetch(
   `data/events.json?v=${Date.now()}`
@@ -28,6 +105,10 @@ async function loadEvents() {
     }
 
     events = await response.json();
+
+    if (!Array.isArray(events)) {
+      throw new Error("events.json must contain a JSON array");
+    }
 
     const locationGroups = new Map();
 
@@ -45,19 +126,9 @@ locationGroups.forEach((storiesHere) => {
   const firstStory = storiesHere[0];
 
   const markerType =
-  firstStory.markerType || "history";
+  storyIconType(firstStory);
 
-const storyIcon = L.divIcon({
-  className: "story-marker-wrapper",
-  html: `
-    <div class="story-marker story-marker-${markerType}">
-      <span class="story-marker-question">?</span>
-    </div>
-  `,
-  iconSize: [28, 36],
-  iconAnchor: [14, 36],
-  popupAnchor: [0, -34]
-});
+const storyIcon = makeStoryIcon(markerType);
   
   const marker = L.marker(
     [
@@ -153,25 +224,34 @@ const storyIcon = L.divIcon({
     });
   }
 
+  marker.storyCount = storiesHere.length;
+  marker.stories = storiesHere;
+
   storiesHere.forEach((story) => {
     story.marker = marker;
   });
 
   eventMarkers.push(marker);
-
-  marker.addTo(map);
 });
 
-    console.log(
+if (clusteringAvailable) {
+  markerClusterGroup.addLayers(eventMarkers);
+} else {
+  eventMarkers.forEach((marker) => markerClusterGroup.addLayer(marker));
+  console.warn("Marker clustering is unavailable; displaying individual story pins.");
+  updateVisibleEvents();
+}
+
+console.log(
   `${events.length} historical events loaded`
 );
-
-updateVisibleEvents();
   } catch (error) {
     console.error(
       "Error loading historical events:",
       error
     );
+    storyCount.textContent =
+      "Stories couldn’t load. Check that data/events.json is deployed, then reload.";
   }
 }
 
@@ -462,6 +542,16 @@ storyTypeButtons.forEach((button) => {
     selectedMarkerType =
       button.dataset.markerType;
 
+    // Sports is its own collection; history-only categories do not apply.
+    const categoryControls = document.querySelector(".category-controls");
+    if (categoryControls) categoryControls.hidden = selectedMarkerType === "sports";
+    if (selectedMarkerType === "sports") {
+      selectedCategory = "All";
+      categoryButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === "All");
+      });
+    }
+
     updateVisibleEvents();
   });
 });
@@ -612,7 +702,8 @@ function updateVisibleEvents() {
 
     const matchesCategory =
   selectedCategory === "All" ||
-  event.category === selectedCategory;
+  event.category === selectedCategory ||
+  (selectedCategory === "Native American History" && event.category === "Indigenous History");
 
     const eventMarkerType =
   event.markerType || "history";
@@ -644,15 +735,22 @@ event.isVisible =
       );
 
     if (markerShouldShow) {
-      if (!map.hasLayer(marker)) {
-        marker.addTo(map);
+      // A shared location should show the color of a story allowed by filters.
+      const visibleStory = storiesForMarker.find((event) => event.isVisible);
+      const visibleType = storyIconType(visibleStory);
+      if (marker.visibleStoryType !== visibleType) {
+        marker.setIcon(makeStoryIcon(visibleType));
+        marker.visibleStoryType = visibleType;
       }
-    } else {
-      if (map.hasLayer(marker)) {
-        map.removeLayer(marker);
+      if (!markerClusterGroup.hasLayer(marker)) {
+        markerClusterGroup.addLayer(marker);
       }
+    } else if (markerClusterGroup.hasLayer(marker)) {
+      markerClusterGroup.removeLayer(marker);
     }
   });
+
+  if (clusteringAvailable) markerClusterGroup.refreshClusters();
 
   const storyCount =
     document.getElementById("storyCount");
@@ -692,7 +790,7 @@ if (exploreBtn) {
         (event) =>
           event.isVisible &&
           event.marker &&
-          map.hasLayer(event.marker)
+          markerClusterGroup.hasLayer(event.marker)
       );
 
     if (visibleEvents.length === 0) {
@@ -710,23 +808,15 @@ if (exploreBtn) {
     const targetMarker =
       randomEvent.marker;
 
-    // Fly to the story location.
-    map.flyTo(
-      [
-        randomEvent.lat,
-        randomEvent.lng
-      ],
-      11,
-      {
-        animate: true,
-        duration: 1.4
-      }
-    );
-
-    // Open the marker after arriving.
-    map.once("moveend", () => {
+    // Reveal the selected story even when it is inside a cluster.
+    if (typeof markerClusterGroup.zoomToShowLayer === "function") {
+      markerClusterGroup.zoomToShowLayer(targetMarker, () => {
+        targetMarker.openPopup();
+      });
+    } else {
+      map.flyTo(targetMarker.getLatLng(), Math.max(map.getZoom(), 13));
       targetMarker.openPopup();
-    });
+    }
 
   });
 }
