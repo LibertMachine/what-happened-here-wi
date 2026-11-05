@@ -1066,3 +1066,23 @@ main {
   box-shadow: none;
   font-size: .8rem;
 }
+
+.brand-logo {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.app-header {
+  background: #f4f0e8;
+  padding: 28px 20px;
+  border-bottom: 1px solid #d8d0c3;
+}
+
+.brand-logo {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  margin: 0 auto;
+}
