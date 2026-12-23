@@ -3,298 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  <meta name="theme-color" content="#171715" />
   <title>What Happened Here? | Wisconsin</title>
-  
   <link rel="icon" type="image/png" href="images/stories/whhw-favicon.png?v=2">
   <link rel="apple-touch-icon" href="images/stories/whhw-favicon.png?v=2">
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  />
-
-  <link rel="stylesheet" href="css/vendor/MarkerCluster.css" />
-  <link rel="stylesheet" href="css/vendor/MarkerCluster.Default.css" />
-
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="vendor/leaflet-markercluster/MarkerCluster.css" />
+  <link rel="stylesheet" href="css/atlas.css?v=12" />
 </head>
-
 <body>
-
-  <header class="app-header">
-  <div class="brand">
-    <img
-      class="brand-logo"
-      src="images/stories/whhw-web-logo.png"
-      alt="What Happened Here? Wisconsin"
-    >
-  </div>
-</header>
-
-  <main>
-
-    <section class="controls">
-
-  <button id="locationBtn" class="primary-btn">
-    Use My Location
-  </button>
-
-  <div class="radius-controls">
-
-    <button
-      class="radius-btn"
-      data-radius="1"
-      disabled
-    >
-      1 Mile
-    </button>
-
-    <button
-      class="radius-btn"
-      data-radius="5"
-      disabled
-    >
-      5 Miles
-    </button>
-
-    <button
-      class="radius-btn"
-      data-radius="20"
-      disabled
-    >
-      20 Miles
-    </button>
-
-    <button
-      class="radius-btn active"
-      data-radius="all"
-    >
-      All Wisconsin
-    </button>
-
-  </div>
-
-  <p id="locationHint" class="location-hint">
-    Use your location to explore stories near you.
-  </p>
-
-  
-  <div class="story-type-filter">
-    <p class="filter-label">Story Type</p>
-  
-    <div class="story-type-buttons">
-      <button
-        class="story-type-btn active"
-        data-marker-type="All"
-      >
-        All Stories
+  <header class="atlas-header">
+    <div class="atlas-brand">
+      <span class="brand-pin" aria-hidden="true"><span>?</span></span>
+      <div>
+        <h1>What Happened Here<span class="brand-question">?</span></h1>
+        <p>Wisconsin <span class="brand-separator">·</span> There’s a story under your feet.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="surpriseBtn" class="header-button surprise-btn">
+        <span aria-hidden="true" class="cow-icon">🐄</span><span>Tell me something</span>
       </button>
-  
-      <button
-        class="story-type-btn"
-        data-marker-type="history"
-      >
-        History
-      </button>
-  
-      <button
-        class="story-type-btn"
-        data-marker-type="water"
-      >
-        Water
-      </button>
-    
-      <button
-      class="story-type-btn"
-      data-marker-type="outdoors"
-    >
-      Outdoors
-    </button>
-
-      <button
-        class="story-type-btn"
-        data-marker-type="maritime"
-      >
-        Maritime
-      </button>
-    
-      <button class="story-type-btn" data-marker-type="sports">
-        Sports
+      <button type="button" id="locationBtn" class="primary-btn">
+        <span aria-hidden="true" class="location-icon">◎</span><span id="locationBtnLabel">Use my location</span>
       </button>
     </div>
-  </div>
-  
-  <div class="category-controls">
-    <button class="category-btn" data-category="Native American History">Native American History</button>
+  </header>
 
-    <button
-      class="category-btn active"
-      data-category="All"
-    >
-      All
-    </button>
+  <main class="atlas-layout">
+    <section class="filter-panel panel" aria-labelledby="exploreHeading">
+      <div class="filter-heading">
+        <h2 id="exploreHeading">Explore Wisconsin</h2>
+        <button type="button" id="resetFiltersBtn" class="text-button">Reset</button>
+      </div>
+      <label class="sr-only" for="storySearch">Search historical stories</label>
+      <div class="search-field">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="storySearch" type="search" placeholder="Search a place, story, or year" autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">×</button>
+      </div>
 
-    <button
-      class="category-btn"
-      data-category="Disaster"
-    >
-      Disaster
-    </button>
+      <details id="filterDetails" class="filter-details" open>
+        <summary>Filters <span class="filter-summary-note" id="activeFiltersLabel">All stories</span></summary>
+        <div class="filter-body">
+          <fieldset class="filter-group">
+            <legend>Story type</legend>
+            <div class="story-type-buttons">
+              <button type="button" class="story-type-btn active" data-marker-type="All" aria-pressed="true">All</button>
+              <button type="button" class="story-type-btn" data-marker-type="history" aria-pressed="false"><span class="type-dot history"></span>History</button>
+              <button type="button" class="story-type-btn" data-marker-type="water" aria-pressed="false"><span class="type-dot water"></span>Water</button>
+              <button type="button" class="story-type-btn" data-marker-type="outdoors" aria-pressed="false"><span class="type-dot outdoors"></span>Outdoors</button>
+              <button type="button" class="story-type-btn" data-marker-type="maritime" aria-pressed="false"><span class="type-dot maritime"></span>Maritime</button>
+              <button type="button" class="story-type-btn" data-marker-type="native" aria-pressed="false"><span class="type-dot native"></span>Native history</button>
+              <button type="button" class="story-type-btn" data-marker-type="sports" aria-pressed="false"><span class="type-dot sports"></span>Sports</button>
+            </div>
+          </fieldset>
+          <fieldset id="categoryGroup" class="filter-group category-group">
+            <legend>Category</legend>
+            <div class="category-controls">
+              <button type="button" class="category-btn active" data-category="All" aria-pressed="true">All</button>
+              <button type="button" class="category-btn" data-category="Disaster" aria-pressed="false">Disaster</button>
+              <button type="button" class="category-btn" data-category="Industry" aria-pressed="false">Industry</button>
+              <button type="button" class="category-btn" data-category="Local History" aria-pressed="false">Local history</button>
+              <button type="button" class="category-btn" data-category="Early History" aria-pressed="false">Early history</button>
+              <button type="button" class="category-btn" data-category="Maritime History" aria-pressed="false">Maritime history</button>
+              <button type="button" class="category-btn" data-category="Native American History" aria-pressed="false">Native American history</button>
+            </div>
+          </fieldset>
 
-    <button
-      class="category-btn"
-      data-category="Industry"
-    >
-      Industry
-    </button>
+          <fieldset class="filter-group">
+            <legend>Distance</legend>
+            <div class="radius-controls">
+              <button type="button" class="radius-btn active" data-radius="all" aria-pressed="true">Statewide</button>
+              <button type="button" class="radius-btn" data-radius="1" aria-pressed="false" disabled>1 mi</button>
+              <button type="button" class="radius-btn" data-radius="5" aria-pressed="false" disabled>5 mi</button>
+              <button type="button" class="radius-btn" data-radius="20" aria-pressed="false" disabled>20 mi</button>
+            </div>
+            <p id="locationHint" class="location-hint" aria-live="polite">Enable your location to explore nearby.</p>
+          </fieldset>
 
-    <button
-      class="category-btn"
-      data-category="Local History"
-    >
-      Local History
-    </button>
-
-    <button
-      class="category-btn"
-      data-category="Early History"
-    >
-      Early History
-    </button>
-
-    <button
-      class="category-btn"
-      data-category="Maritime History"
-    >
-      Maritime History
-    </button>
-
-
-
-  </div>
-
-  <p id="storyCount" class="story-count">
-    Explore the map to discover Wisconsin history.
-  </p>
-
-</section>
-
-    <section class="map-section">
-      <p class="map-hint">Tap a numbered cluster to zoom in. Individual story pins appear as you get closer.</p>
-      <div id="map"></div>
+          <button type="button" id="documentaryFilterBtn" class="documentary-filter-btn" aria-pressed="false">
+            <span class="documentary-filter-icon" aria-hidden="true">▶</span>
+            <span class="documentary-filter-text"><strong>Documentaries only</strong><span id="documentaryCount" aria-live="polite">Loading videos…</span></span>
+            <span class="filter-switch" aria-hidden="true"></span>
+          </button>
+        </div>
+      </details>
     </section>
 
-<section
-  id="closestStory"
-  class="closest-story hidden"
->
-  <p class="closest-eyebrow">
-    📍 CLOSEST STORY TO YOU
-  </p>
+    <section class="map-workspace panel" aria-labelledby="mapHeading">
+      <div class="map-toolbar">
+        <div class="map-title">
+          <h2 id="mapHeading">The history map</h2>
+          <p id="mapStatus" aria-live="polite">Loading Wisconsin stories…</p>
+        </div>
+        <div class="map-actions">
+          <button type="button" id="fitResultsBtn" class="outline-button" title="Zoom to the matching stories">Fit results</button>
+          <button type="button" id="exploreBtn" class="outline-button explore-btn">Explore somewhere</button>
+        </div>
+      </div>
+      <div id="mapContent" class="map-content">
+        <div class="map-frame">
+          <div id="map" aria-label="Interactive Wisconsin history map"></div>
+          <p id="mapNotice" class="map-notice hidden" role="status">Map tiles are unavailable right now. Your stories and pins are still available.</p>
+          <div class="map-legend" aria-label="Map marker legend">
+            <span><i class="legend-question" aria-hidden="true">?</i> Story</span>
+            <span><i class="legend-video" aria-hidden="true">▶</i> Documentary</span>
+            <span><i class="legend-cluster" aria-hidden="true">8</i> Story group</span>
+          </div>
+        </div>
+        <section id="storyCard" class="story-card hidden" aria-labelledby="storyTitle" tabindex="-1">
+          <div class="story-card-header">
+            <p id="storyCategory" class="story-category"></p>
+            <button id="storyCloseBtn" type="button" class="story-close-btn" aria-label="Close story">×</button>
+          </div>
+          <h2 id="storyTitle"></h2>
+          <div class="story-meta">
+            <span id="storyYear"></span>
+            <span id="storyLocation"></span>
+            <span id="storyDistance"></span>
+          </div>
+          <div id="storyImageWrap" class="story-image-wrap hidden">
+            <img id="storyImage" class="story-image" alt="" />
+            <p id="storyImageCredit" class="story-image-credit"></p>
+          </div>
+          <p id="storySummary"></p>
+          <section id="storyDocumentaries" class="story-documentaries" hidden aria-labelledby="documentaryHeading">
+            <h3 id="documentaryHeading">Watch the story</h3>
+            <div id="documentaryList" class="documentary-list"></div>
+          </section>
+          <div class="story-footer">
+            <p class="story-source"><span class="story-source-label">Historical source</span><span id="storySource"></span></p>
+            <a id="storySourceLink" class="story-source-link" href="#" target="_blank" rel="noopener noreferrer">View source ↗</a>
+          </div>
+        </section>
+      </div>
+    </section>
 
-  <h2 id="closestTitle"></h2>
-
-  <p id="closestDistance"></p>
-
-  <button
-    id="closestStoryBtn"
-    class="closest-story-btn"
-  >
-    Show Me →
-  </button>
-</section>
-
-<section class="story-controls">
-
-  <button
-  type="button"
-  id="surpriseBtn"
-  class="surprise-btn"
->
-  <span class="cow-icon">🐄</span>
-  <span>Tell Me Something</span>
-</button>
-
-  <button
-  type="button"
-  id="exploreBtn"
-  class="explore-btn"
->
-  📍 Explore Somewhere
-</button>
-
-</section>
-    <section id="storyCard" class="story-card hidden">
-
-  <div class="story-card-header">
-
-    <div>
-      <p id="storyCategory" class="story-category"></p>
-
-      <h2 id="storyTitle"></h2>
-    </div>
-
-    <button
-      id="storyCloseBtn"
-      class="story-close-btn"
-      aria-label="Close story"
-    >
-      ×
-    </button>
-
-  </div>
-
-  <div class="story-meta">
-  <span id="storyYear"></span>
-  <span id="storyLocation"></span>
-  <span id="storyDistance"></span>
-</div>
-
-  <div class="story-divider"></div>
-
-<div id="storyImageWrap" class="story-image-wrap hidden">
-  <img
-    id="storyImage"
-    class="story-image"
-    src=""
-    alt=""
-  />
-
-  <p id="storyImageCredit" class="story-image-credit"></p>
-</div>
-
-<p id="storySummary"></p>
-
-  <div class="story-footer">
-
-    <p class="story-source">
-      <span class="story-source-label">Historical Source</span>
-      <span id="storySource"></span>
-    </p>
-
-    <a
-      id="storySourceLink"
-      class="story-source-link"
-      href="#"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      View Source →
-    </a>
-
-  </div>
-
-</section>
-
+    <section class="results-panel panel" aria-labelledby="resultsHeading">
+      <div class="results-heading">
+        <div>
+          <h2 id="resultsHeading">Stories to discover</h2>
+          <p id="storyCount" class="story-count" aria-live="polite">Loading stories…</p>
+        </div>
+        <span class="result-count" id="resultCountBadge" aria-hidden="true">—</span>
+      </div>
+      <div id="closestStory" class="closest-story hidden">
+        <p class="closest-eyebrow">Closest matching story</p>
+        <h3 id="closestTitle"></h3>
+        <div class="closest-bottom"><p id="closestDistance"></p><button id="closestStoryBtn" type="button" class="text-button">Show me ↗</button></div>
+      </div>
+      <div id="storyResults" class="story-results" aria-label="Matching stories"></div>
+      <button type="button" id="moreResultsBtn" class="more-results hidden">Show more stories</button>
+    </section>
   </main>
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-  </script>
-
-
-  <script src="js/vendor/leaflet.markercluster-1.5.3.js"></script>
-  <script src="js/app.js?v=11"></script>
-
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="vendor/leaflet-markercluster/leaflet.markercluster.js"></script>
+  <script src="js/documentaries.js?v=1"></script>
+  <script src="js/map-config.js?v=1"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>

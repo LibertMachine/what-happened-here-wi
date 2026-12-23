@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WHHW Documentary Catalog Editor</title>
+  <link rel="stylesheet" href="../css/style.css?v=6">
+  <style>
+    .app-header { background: #191814; color: var(--text); border-bottom: 1px solid var(--border); }
+    .editor { max-width: 960px; }
+    .editor h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); }
+    .editor h2 { margin: 0 0 14px; }
+    .editor-panel { padding: 22px; border: 1px solid var(--border); border-radius: 16px; margin: 20px 0; background: rgba(255,255,255,.035); }
+    .editor label { display: block; margin: 0 0 7px; color: var(--paper); font: 700 .84rem Arial,sans-serif; }
+    .editor input, .editor select { box-sizing: border-box; width: 100%; background: #252117; color: var(--text); border: 1px solid #756c59; border-radius: 8px; font: 1rem Arial,sans-serif; padding: 11px; }
+    .editor select { margin-top: 8px; }
+    .editor-field { margin-bottom: 16px; }
+    .editor-hint { color: var(--muted); font: .86rem/1.55 Arial,sans-serif; }
+    .editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+    .editor-action { font: 700 .84rem Arial,sans-serif; border: 1px solid var(--paper-dark); color: var(--paper); border-radius: 999px; background: transparent; padding: 10px 14px; cursor: pointer; }
+    .editor-action:disabled, .editor .primary-btn:disabled { cursor: not-allowed; opacity: .45; }
+    .entry-list { display: grid; gap: 10px; }
+    .entry-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .entry-row > div:first-child { flex: 1 1 240px; min-width: 0; }
+    .entry-row h3 { margin: 0 0 6px; font-size: 1.02rem; overflow-wrap: anywhere; }
+    .entry-row p { margin: 0; overflow-wrap: anywhere; }
+    #editorStatus { min-height: 1.4em; color: var(--paper-dark); }
+    #editorStatus[data-error="true"] { color: #ffb3a5; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <p class="eyebrow">WHAT HAPPENED HERE? WISCONSIN</p>
+      <h1>Documentary catalog</h1>
+      <p class="tagline">Connect your videos to the map.</p>
+    </div>
+  </header>
+  <main class="editor">
+    <p class="editor-hint">Local editor — changes stay in this tab until you download and replace <code>data/documentaries.json</code>. This tool does not publish anything.</p>
+    <a class="story-source-link" href="../index.html">← Back to map</a>
+    <section class="editor-panel">
+      <h2 id="formTitle">Add a documentary</h2>
+      <form id="catalogForm">
+        <div class="editor-field">
+          <label for="searchStory">Search map stories</label>
+          <input id="searchStory" type="search" placeholder="Try High Cliff, Mineral Point, Appleton…" disabled>
+          <label for="storySelect" style="margin-top:12px">Select the exact story</label>
+          <select id="storySelect" size="6" required disabled></select>
+          <p id="resultCount" class="editor-hint" aria-live="polite">Loading stories…</p>
+          <p class="editor-hint">If your documentary’s location is not listed, add its historical event to <code>data/events.json</code> first, then refresh the editor.</p>
+        </div>
+        <div class="editor-field">
+          <label for="filmTitle">Documentary title (optional)</label>
+          <input id="filmTitle" type="text" placeholder="Defaults to the map story title">
+        </div>
+        <div class="editor-field">
+          <label for="youtube">YouTube video or Short URL</label>
+          <input id="youtube" type="url" placeholder="Paste a direct YouTube link">
+        </div>
+        <div class="editor-field">
+          <label for="facebook">Facebook video or Reel URL</label>
+          <input id="facebook" type="url" placeholder="Paste a direct Facebook link">
+        </div>
+        <div class="editor-field">
+          <label for="tiktok">TikTok video URL</label>
+          <input id="tiktok" type="url" placeholder="Paste a direct TikTok link">
+        </div>
+        <div class="editor-field">
+          <label for="format">Video format</label>
+          <select id="format"><option value="portrait">Vertical (9:16)</option><option value="landscape">Landscape (16:9)</option></select>
+        </div>
+        <div class="editor-actions">
+          <button id="saveEntry" class="primary-btn" type="submit" disabled>Add to catalog</button>
+          <button id="cancelEdit" class="editor-action" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <p id="editorStatus" role="status" aria-live="polite"></p>
+    </section>
+    <section class="editor-panel">
+      <h2>Catalog entries</h2>
+      <div id="entryList" class="entry-list"></div>
+      <div class="editor-actions">
+        <button id="downloadCatalog" class="primary-btn" type="button" disabled>Download documentaries.json</button>
+      </div>
+      <p class="editor-hint">Replace the existing file inside your project’s <code>data</code> folder with the downloaded file. Reload the map to see your videos.</p>
+    </section>
+  </main>
+  <script src="../js/documentaries.js?v=1"></script>
+  <script src="documentary-editor.js?v=1"></script>
+</body>
+</html>

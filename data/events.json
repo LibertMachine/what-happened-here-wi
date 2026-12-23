@@ -14219,5 +14219,25 @@
     "locationNote": "Regional reference point, not an exact event site or an invitation to enter tribal or private land.",
     "imageStatus": "Needs image",
     "reviewStatus": "Source-checked editorial draft; not reviewed or endorsed by the Nation."
+  },
+  {
+    "category": "Industry",
+    "sourceUrl": "https://www.hmdb.org/m.asp?m=74714",
+    "title": "Eau Claire's Forgotten Underground Log Tunnel",
+    "summary": "Completed in April 1880, Eau Claire's log flume carried timber from Dells Pond to Half Moon Lake, where local mills could process it. The route combined an elevated flume, a canal and an underground passage about 1,000 feet long. The pin marks the historical interpretive sign at Half Moon Beach rather than a verified location of the buried tunnel.",
+    "source": "Eau Claire Landmark Commission — The Log Flume historical marker (via Historical Marker Database)",
+    "location": "Half Moon Beach historical marker, Eau Claire, Wisconsin",
+    "year": "1880",
+    "lat": 44.813983,
+    "lng": -91.514783,
+    "locationAccuracy": "approximate",
+    "markerType": "history",
+    "id": "eau-claire-log-flume-1880",
+    "locationSourceUrl": "https://www.hmdb.org/m.asp?m=74714",
+    "additionalSourceUrls": [
+      "https://www.wisconsinhistory.org/record/image/W013SMY",
+      "https://volumeone.org/articles/2023/09/07/325083-five-cool-things-we-learned-while-creating-the"
+    ],
+    "researchStatus": "Source-checked historical marker and archival photographic record; pin represents the interpretive marker, not the underground tunnel itself."
   }
 ]
