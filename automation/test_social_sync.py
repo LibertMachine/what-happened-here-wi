@@ -1,5 +1,8 @@
 import unittest
-from social_sync import apply_publications, youtube_id
+from unittest.mock import patch
+import io
+import json
+from social_sync import apply_publications, youtube_id, confirmed_youtube_ids
 
 EVENT = dict(title="Test landmark", location="Test, Wisconsin", year="1900", category="Local History",
              summary="Test summary", source="Test source", sourceUrl="https://example.org", lat=44.0, lng=-89.0, locationAccuracy="approximate")
@@ -33,5 +36,21 @@ class SyncTests(unittest.TestCase):
         ev, docs = apply_publications([], [], [DRAFT], {"abcdefghijk"})
         docs[0]["links"]["facebook"] = "https://www.facebook.com/reel/123"
         self.assertEqual(apply_publications(ev, docs, [DRAFT], {"abcdefghijk"}), (ev, docs))
+    def test_api_filters_public_processed_and_channel(self):
+        def item(vid, privacy, upload, channel):
+            return {"id":vid, "status":{"privacyStatus":privacy,"uploadStatus":upload}, "snippet":{"channelId":channel}}
+        payload = {"items":[item("abcdefghijk","public","processed","own"),
+                            item("abcdefghijl","private","processed","own"),
+                            item("abcdefghijm","unlisted","processed","own"),
+                            item("abcdefghijn","public","uploaded","own"),
+                            item("abcdefghijo","public","processed","other")]}
+        with patch("social_sync.urlopen", return_value=io.StringIO(json.dumps(payload))):
+            self.assertEqual(confirmed_youtube_ids([x["id"] for x in payload["items"]], "test-key", "own"), {"abcdefghijk"})
+    def test_api_error_hides_key(self):
+        from urllib.error import URLError
+        with patch("social_sync.urlopen", side_effect=URLError("sensitive-test-key")):
+            with self.assertRaises(RuntimeError) as exc:
+                confirmed_youtube_ids(["abcdefghijk"], "sensitive-test-key", "own")
+            self.assertNotIn("sensitive-test-key", str(exc.exception))
 if __name__ == "__main__":
     unittest.main()
