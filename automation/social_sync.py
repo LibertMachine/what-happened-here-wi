@@ -131,17 +131,32 @@ def main():
         validate_draft(draft)
     if len({d["youtubeId"] for d in drafts}) != len(drafts):
         raise ValueError("Duplicate youtubeId in pending queue")
-    if not drafts:
-        print("No staged stories.")
-        return
     key, channel = os.getenv("YOUTUBE_API_KEY"), os.getenv("YOUTUBE_CHANNEL_ID")
     if not key or not channel:
-        print("YouTube sync not configured; no changes made.")
-        return
+        raise ValueError("Configure YOUTUBE_API_KEY secret and YOUTUBE_CHANNEL_ID variable")
     if not CHANNEL_ID.fullmatch(channel):
         raise ValueError("YOUTUBE_CHANNEL_ID must be the UC... channel ID")
     # Confirm only staged videos; never import unrelated uploads.
     pending = [d for d in drafts if not any(youtube_id(x.get("links", {}).get("youtube")) == d["youtubeId"] for x in docs)]
+    if not pending:
+        # Read-only connection test using a video already linked on the map.
+        known = [youtube_id(d.get("links", {}).get("youtube")) for d in docs]
+        known = [v for v in known if v and VIDEO_ID.fullmatch(v)]
+        if known:
+            if not confirmed_youtube_ids(known[:50], key, channel):
+                raise RuntimeError("Could not confirm an existing public WHHW video; check channel ID and video visibility")
+            print("YouTube connection verified: existing public WHHW video confirmed. No staged stories to publish.")
+        else:
+            query = urlencode({"part": "id", "id": channel, "key": key})
+            try:
+                with urlopen("https://www.googleapis.com/youtube/v3/channels?" + query, timeout=30) as response:
+                    result = json.load(response)
+            except (HTTPError, URLError, TimeoutError):
+                raise RuntimeError("YouTube API request failed; check key, quota and connectivity") from None
+            if not any(item.get("id") == channel for item in result.get("items", [])):
+                raise RuntimeError("YouTube channel ID not found")
+            print("YouTube channel verified. No staged stories to publish.")
+        return
     confirmed = confirmed_youtube_ids([d["youtubeId"] for d in pending], key, channel)
     new_events, new_docs = apply_publications(events, docs, drafts, confirmed)
     if new_events != events:
