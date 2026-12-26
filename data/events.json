@@ -14239,5 +14239,23 @@
       "https://volumeone.org/articles/2023/09/07/325083-five-cool-things-we-learned-while-creating-the"
     ],
     "researchStatus": "Source-checked historical marker and archival photographic record; pin represents the interpretive marker, not the underground tunnel itself."
+  },
+  {
+    "id": "chatty-belle-neillsville-1967",
+    "title": "Chatty Belle: Wisconsin's Giant Talking Cow",
+    "location": "1201 E. Division St., Neillsville, Wisconsin",
+    "year": "1967",
+    "category": "Local History",
+    "summary": "In 1967, Central Wisconsin Broadcasting brought an enormous fiberglass Holstein to Neillsville, beside the relocated Wisconsin Pavilion from the 1964–65 New York World's Fair. Standing 16 feet tall and 20 feet long, Chatty Belle was named by first-grader Jody Hartl in a contest that awarded her 100 pounds of butter. The cow itself was not at the World's Fair. She became a Wisconsin roadside attraction known for delivering recorded messages about dairy and the pavilion.",
+    "source": "Central Wisconsin Broadcasting — Chatty Belle",
+    "sourceUrl": "https://cwbradio.com/chatty-belle/",
+    "lat": 44.552688,
+    "lng": -90.578382,
+    "locationAccuracy": "approximate",
+    "markerType": "history",
+    "locationSourceUrl": "https://www.atlasobscura.com/places/chatty-belle",
+    "additionalSourceUrls": [
+      "https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_WI/12000021.pdf"
+    ]
   }
 ]
