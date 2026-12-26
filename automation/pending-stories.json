@@ -21,5 +21,23 @@
         "https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_WI/12000021.pdf"
       ]
     }
+  },
+  {
+    "youtubeId": "V9x6CrcqSpQ",
+    "filmTitle": "The Forgotten Quarries of the Apostle Islands",
+    "format": "portrait",
+    "event": {
+      "category": "Maritime History",
+      "sourceUrl": "https://www.nps.gov/apis/planyourvisit/diving.htm",
+      "title": "Basswood Island Still Has Submerged Quarry Docks",
+      "summary": "Submerged dock cribs off Basswood Island are remnants of sandstone quarry operations active in the 1890s.",
+      "source": "National Park Service",
+      "markerType": "maritime",
+      "location": "Southeast Basswood Island",
+      "year": "1890s",
+      "lat": 46.831,
+      "lng": -90.756,
+      "locationAccuracy": "approximate"
+    }
   }
 ]
