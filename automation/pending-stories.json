@@ -39,5 +39,116 @@
       "lng": -90.756,
       "locationAccuracy": "approximate"
     }
+  },
+  {
+    "youtubeId": "qHKzAY5QebU",
+    "filmTitle": "The Christmas Gift That Saved Wisconsin's Tallest Waterfall",
+    "format": "portrait",
+    "event": {
+      "category": "Local History",
+      "sourceUrl": "https://dnr.wisconsin.gov/wnrmag/2020/Spring/Pattison",
+      "title": "Big Manitou Falls Was Nearly Destroyed by a Hydroelectric Dam",
+      "summary": "In 1917 a proposed hydroelectric project threatened to submerge Big Manitou Falls. Wealthy lumberman and miner Martin Pattison quietly began purchasing hundreds of acres around the Black River to stop the development.",
+      "source": "Wisconsin DNR",
+      "location": "Pattison State Park, Douglas County",
+      "year": "1917",
+      "lat": 46.535,
+      "lng": -92.12,
+      "locationAccuracy": "approximate"
+    }
+  },
+  {
+    "youtubeId": "1JExa5H_GsY",
+    "filmTitle": "How 1.7 Million Pennies Helped Build a Wisconsin Hospital",
+    "format": "portrait",
+    "event": {
+      "title": "Dr. Kate Newcomb Brought Care to the Northwoods",
+      "year": "20th Century",
+      "location": "923 Second Avenue, Woodruf, Oneida County, Wisconsin — historic marker location",
+      "lat": 45.895553496983545,
+      "lng": -89.69884276166512,
+      "category": "Local History",
+      "summary": "Dr. Kate Pelham Newcomb treated patients from her Woodruff office and became known for bringing medical care to remote Northwoods communities. Her work helped inspire local support for hospital services.",
+      "source": "Wisconsin Historical Society marker — Dr. Kate Pelham Newcomb (inscription transcribed by HMDB.org)",
+      "sourceUrl": "https://www.hmdb.org/marker.asp?marker=108557",
+      "locationAccuracy": "approximate"
+    }
+  },
+  {
+    "youtubeId": "Opql_T0WMAk",
+    "filmTitle": "Why This Wisconsin Town Looks Like England | Little Cornwall",
+    "format": "portrait",
+    "event": {
+      "category": "Local History",
+      "sourceUrl": "https://www.wisconsinhistory.org/record/national-register/NR1470",
+      "title": "Cornish Miners Built a Little Piece of England",
+      "summary": "The lead boom brought experienced miners from Cornwall, England, to Mineral Point. They built distinctive limestone cottages using traditions carried across the Atlantic. Many survive today, giving parts of Mineral Point an appearance unlike almost anywhere else in Wisconsin.",
+      "source": "Wisconsin Historical Society — Mineral Point Historic District",
+      "location": "Mineral Point, Wisconsin",
+      "year": "1830s",
+      "lat": 42.8599,
+      "lng": -90.1815,
+      "locationAccuracy": "approximate"
+    }
+  },
+  {
+    "youtubeId": "J4Cre2FHlYM",
+    "filmTitle": "Wisconsin's Lake That Never Was | The Unfinished La Farge Dam",
+    "format": "portrait",
+    "event": {
+      "id": "hidden-20261027-lafarge-dam",
+      "title": "Families Lost Their Farms for a Lake That Was Never Finished",
+      "year": "1960s–1975",
+      "location": "La Farge area, Vernon County — approximate area pin",
+      "lat": 43.6,
+      "lng": -90.63,
+      "category": "Local History",
+      "markerType": "history",
+      "summary": "The proposed La Farge dam promised flood protection and a new recreational lake. Nearly 100 families were displaced as land was acquired. By 1975, more than half the dam structure had been built, but environmental concerns and unfavorable economics brought work to a halt. The promised lake never arrived. The land later became the Kickapoo Valley Reserve, carrying the memory of a costly project and the communities it disrupted.",
+      "source": "Kickapoo Valley Reserve — La Farge Dam Project history",
+      "sourceUrl": "https://kvr.state.wi.us/About-Us/History/La-Farge-Dam-Project/",
+      "tags": [
+        "Hidden History"
+      ],
+      "batchId": "hidden-history-2026-10-27",
+      "sourceCheckedOn": "2026-10-27",
+      "researchStatus": "Historical summary source-checked; exact historic-site pin requires review.",
+      "locationAccuracy": "approximate",
+      "locationSourceUrl": null
+    }
+  },
+  {
+    "youtubeId": "gLBI_K5DBaA",
+    "filmTitle": "Green Bay’s Forgotten Fortress: The History of Fort Howard",
+    "format": "portrait",
+    "event": {
+      "category": "Early History",
+      "sourceUrl": "https://www.wisconsinhistory.org/connect-with-local-history-outreach/wisconsin-state-historical-markers/",
+      "title": "Fort Howard Stood at Green Bay",
+      "summary": "The U.S. Army established Fort Howard near the mouth of the Fox River after the War of 1812, strengthening American control of the Great Lakes-Fox-Wisconsin route.",
+      "source": "Wisconsin Historical Society — State Historical Markers / Wisconsin History",
+      "location": "Green Bay, Wisconsin",
+      "year": "1816",
+      "lat": 44.52,
+      "lng": -88.02,
+      "locationAccuracy": "approximate"
+    }
+  },
+  {
+    "youtubeId": "k3pG1E-ThwY",
+    "filmTitle": "While Wisconsin Slept: The Lighthouse Keepers of Door County",
+    "format": "portrait",
+    "event": {
+      "category": "Local History",
+      "sourceUrl": "https://www.wisconsinhistory.org/connect-with-local-history-outreach/wisconsin-state-historical-markers/",
+      "title": "Door County's Cana Island Lighthouse",
+      "summary": "Cana Island Lighthouse was built to guide vessels along Door County's dangerous Lake Michigan shoreline and remains one of the peninsula's best-known maritime landmarks.",
+      "source": "Wisconsin Historical Society — State Historical Markers / Wisconsin History",
+      "location": "Baileys Harbor, Wisconsin",
+      "year": "1869",
+      "lat": 45.089,
+      "lng": -87.048,
+      "locationAccuracy": "approximate"
+    }
   }
 ]
