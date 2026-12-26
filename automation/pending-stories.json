@@ -150,5 +150,344 @@
       "lng": -87.048,
       "locationAccuracy": "approximate"
     }
+  },
+  {
+    "youtubeId": "BoMmXzNFLOI",
+    "filmTitle": "The Day Wisconsin's Lake Delton Vanished | Wisconsin History",
+    "format": "portrait",
+    "event": {
+      "id": "lake-delton-2008",
+      "title": "The Day Lake Delton Vanished",
+      "location": "Lake Delton, Sauk County, Wisconsin",
+      "year": "2008",
+      "category": "Disaster",
+      "summary": "On June 9, 2008, floodwater breached the lake's embankment, draining the artificial lake into the Wisconsin River. County Highway A was rebuilt and the lake was subsequently restored. The pin marks the lake, not the exact breach.",
+      "source": "Village of Lake Delton — Lake Delton history",
+      "sourceUrl": "https://www.lakedeltonwi.gov/269/Lake-Delton",
+      "lat": 43.6001319,
+      "lng": -89.7787851,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://apps.dnr.wi.gov/lakes/lakepages/LakeDetail.aspx?page=facts&wbic=1295400"
+    }
+  },
+  {
+    "youtubeId": "YkTQFJqW0KQ",
+    "filmTitle": "The Forgotten Village and Amusement Park of High Cliff, Wisconsin",
+    "format": "portrait",
+    "event": {
+      "id": "high-cliff-village",
+      "title": "The Forgotten Village of High Cliff",
+      "location": "High Cliff State Park, Sherwood, Wisconsin",
+      "year": "1855–1957",
+      "category": "Local History",
+      "summary": "The settlement originally called Clifton grew around limestone and brickmaking operations on Lake Winnebago. The former industrial community and recreational grounds became part of High Cliff State Park; surviving kiln ruins recall its earlier life. The pin is an approximate park reference.",
+      "source": "Wisconsin DNR — High Cliff State Park history",
+      "sourceUrl": "https://dnr.wisconsin.gov/topic/parks/highcliff/history",
+      "lat": 44.15917,
+      "lng": -88.28944,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://dnr.wisconsin.gov/topic/parks/highcliff"
+    }
+  },
+  {
+    "youtubeId": "pHOQ4TzGC60",
+    "filmTitle": "Milwaukee's Forgotten Grand Avenue Mall #Shorts",
+    "format": "portrait",
+    "event": {
+      "id": "grand-avenue-mall-1982",
+      "title": "Milwaukee's Grand Avenue Mall",
+      "location": "Wisconsin Avenue between the Milwaukee River and N. 4th Street, Milwaukee",
+      "year": "1982",
+      "category": "Local History",
+      "summary": "Opened in 1982, the Grand Avenue was a major downtown redevelopment that incorporated historic commercial buildings into an enclosed shopping destination.",
+      "source": "City of Milwaukee Historic Preservation — Kilbourn Town walking tour",
+      "sourceUrl": "https://city.milwaukee.gov/ImageLibrary/Groups/cityHPC/Books/Kilbourn_Town_WalkingToursOCR.pdf",
+      "lat": 43.0383469,
+      "lng": -87.9128627,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://www.anyplaceamerica.com/directory/wi/milwaukee-county-55079/locales/grand-avenue-mall-shopping-center-1876335/"
+    }
+  },
+  {
+    "youtubeId": "GniVKRpeeeA",
+    "filmTitle": "Wisconsin's Forgotten Amusement Park: DandiLion Park #Shorts",
+    "format": "portrait",
+    "event": {
+      "id": "dandilion-muskego",
+      "title": "Muskego Beach and DandiLion Park",
+      "location": "Muskego Beach historical marker, Muskego, Wisconsin",
+      "year": "1861–1978",
+      "category": "Local History",
+      "summary": "The Muskego Lake House opened in 1861 and developed into a lakeside amusement park with rides, a ballroom and swimming. Later known as DandiLion Park, the attraction closed in 1978.",
+      "source": "Muskego Historical Society — Muskego Beach historical marker",
+      "sourceUrl": "https://muskegohistory.wixsite.com/muskegohistory/historical-markers",
+      "lat": 42.90678333333334,
+      "lng": -88.1354,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://muskegohistory.wixsite.com/muskegohistory/historical-markers"
+    }
+  },
+  {
+    "youtubeId": "UrMqmoewI5E",
+    "filmTitle": "Little Switzerland: Wisconsin's Historic Ski Hill Since 1941",
+    "format": "portrait",
+    "event": {
+      "id": "little-switzerland-slinger",
+      "title": "Little Switzerland Ski Area",
+      "location": "105 Cedar Creek Road, Slinger, Wisconsin",
+      "year": "1941",
+      "category": "Sports",
+      "summary": "Founded in 1941, Little Switzerland became a local skiing tradition. After closing in 2007, it was acquired by new owners who planned to reopen the ski area for the 2012–13 season.",
+      "source": "Ski Area Management — Little Switzerland sale completed",
+      "sourceUrl": "https://www.saminfo.com/5993-37-little-switzerland-sale-completed/",
+      "lat": 43.3378391,
+      "lng": -88.2789304,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://opengovny.com/place/ChIJvwTq7V5aBIgRiwvvm0lShHM"
+    }
+  },
+  {
+    "youtubeId": "LLW3OQ1AulQ",
+    "filmTitle": "21 Century-Old Cars Beneath Lake Michigan | Wisconsin's Sunken Mystery",
+    "format": "portrait",
+    "event": {
+      "id": "lakeland-shipwreck-1924",
+      "title": "The Lakeland Shipwreck",
+      "location": "Lake Michigan east of Sturgeon Bay Canal, Wisconsin",
+      "year": "1924",
+      "category": "Shipwreck",
+      "summary": "The Lakeland, originally named Cambria, began as a Great Lakes freighter and was later converted into an automobile carrier. She sank in 1924 off Sturgeon Bay with automobiles aboard.",
+      "source": "Wisconsin Historical Society / Wisconsin Shipwrecks — Lakeland",
+      "sourceUrl": "https://www.wisconsinhistory.org/record/national-register/NR2468",
+      "lat": 44.792683333333336,
+      "lng": -87.19221666666667,
+      "locationAccuracy": "approximate",
+      "markerType": "maritime",
+      "locationSourceUrl": "https://education.wisconsinshipwrecks.org/Vessel/Details/358?region=Index"
+    }
+  },
+  {
+    "youtubeId": "e26ha0UHUJI",
+    "filmTitle": "The Millionaire of Rock Island | Wisconsin's Extraordinary Island Estate",
+    "format": "portrait",
+    "event": {
+      "id": "thordarson-rock-island",
+      "title": "The Thordarson Estate on Rock Island",
+      "location": "Thordarson boathouse area, Rock Island State Park, Wisconsin",
+      "year": "1930",
+      "category": "Architecture",
+      "summary": "The stone boathouse at Rock Island is a surviving feature of the historic Thordarson estate. Its distinctive rustic architecture dates to 1930. The pin is an approximate boathouse-area reference.",
+      "source": "Wisconsin Historical Society — Thordarson Estate Boathouse",
+      "sourceUrl": "https://www.wisconsinhistory.org/record/property/HI25972/redirect",
+      "lat": 45.409116,
+      "lng": -86.829703,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://commons.wikimedia.org/wiki/File%3ARock_Island_boathouse_%2843110794831%29.jpg"
+    }
+  },
+  {
+    "youtubeId": "nMuxuB5qVks",
+    "filmTitle": "Project ELF: Wisconsin's Forgotten Cold War Antenna",
+    "format": "portrait",
+    "event": {
+      "id": "project-elf-clam-lake",
+      "title": "Project ELF: The Clam Lake Naval Transmitter",
+      "location": "Former Project ELF site near Clam Lake, Wisconsin",
+      "year": "1969–2004",
+      "category": "Military",
+      "summary": "The Navy developed a communications facility in the Chequamegon region to send extremely low frequency signals to submerged submarines. It became a controversial Cold War installation and was retired in 2004.",
+      "source": "Wisconsin Historical Society — Wisconsin and War, Project ELF",
+      "sourceUrl": "https://www.wisconsinhistory.org/pdfs/Wisconsin%20Topic%20Guide%202025.pdf",
+      "lat": 46.084889,
+      "lng": -90.917694,
+      "locationAccuracy": "approximate",
+      "markerType": "history"
+    }
+  },
+  {
+    "youtubeId": "Y5N33PPa8X0",
+    "filmTitle": "Wisconsin's Forgotten Wartime Megafactory | Badger Army Ammunition Plant",
+    "format": "portrait",
+    "event": {
+      "id": "badger-ordnance-works",
+      "title": "Badger Army Ammunition Plant",
+      "location": "Museum of Badger Army Ammunition, former plant entrance, North Freedom, Wisconsin",
+      "year": "1942",
+      "category": "Industry",
+      "summary": "Construction of Badger Ordnance Works began in 1942 on the Sauk Prairie, displacing a farming community and creating a vast industrial complex. The museum preserves the stories of the facility and its workers through multiple wars. The pin marks the museum at the former entrance.",
+      "source": "Badger History Group — Museum of Badger Army Ammunition",
+      "sourceUrl": "https://badgerhistorygroup.org/our-museum/",
+      "lat": 43.370053,
+      "lng": -89.766866,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://www.atlasobscura.com/places/museum-of-badger-army-ammunition"
+    }
+  },
+  {
+    "youtubeId": "fw9XgnWXOFQ",
+    "filmTitle": "Wisconsin's Forgotten Luxury Resort | The Northernaire #Shorts",
+    "format": "portrait",
+    "event": {
+      "id": "northernaire-three-lakes",
+      "title": "The Northernaire Resort",
+      "location": "6990 Bengs Road, Three Lakes, Wisconsin",
+      "year": "1948",
+      "category": "Local History",
+      "summary": "Carl Marty Jr. opened the Northernaire Hotel and Spa in 1948. With its nightclub, pool, stables and other amenities, it earned a reputation as a luxurious Northwoods retreat. A local historical collection preserves memorabilia from the original resort.",
+      "source": "Wisconsin Historical Society — Three Lakes Historical Society's Northernaire archive",
+      "sourceUrl": "https://www.wisconsinhistory.org/pdfs/columns/2012-jan-feb.pdf",
+      "lat": 45.7903465,
+      "lng": -89.1064395,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://oneidacountywi.com/business/activities/northernaire-resort/"
+    }
+  },
+  {
+    "youtubeId": "Vie8jPMxfCU",
+    "filmTitle": "The History of Goodland Field | Appleton's Lost Ballpark ⚾",
+    "format": "portrait",
+    "event": {
+      "id": "goodland-field-appleton",
+      "title": "Goodland Field: Appleton's Lost Ballpark",
+      "location": "Former Goodland Field, Appleton, Wisconsin",
+      "year": "1940–1994",
+      "category": "Sports",
+      "summary": "Goodland Field hosted the Appleton Papermakers and later the Fox Cities and Appleton Foxes. The minor-league club moved to a new stadium in 1995; the old ballpark was later demolished.",
+      "source": "Baseball-Reference Bullpen — Goodland Field",
+      "sourceUrl": "https://www.baseball-reference.com/bullpen/Goodland_Field",
+      "lat": 44.2577642,
+      "lng": -88.4298293,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://www.anyplaceamerica.com/directory/wi/outagamie-county-55087/parks/goodland-field-1565629/"
+    }
+  },
+  {
+    "youtubeId": "KJlabByq4_o",
+    "filmTitle": "Wisconsin's Lost County Seat Beneath a Lake",
+    "format": "portrait",
+    "event": {
+      "id": "quincy-castle-rock",
+      "title": "Quincy: The Lost County Seat",
+      "location": "Former Quincy settlement, Castle Rock Lake, Adams County, Wisconsin",
+      "year": "1850s–1940s",
+      "category": "Lost Communities",
+      "summary": "Quincy served as Adams County's seat before it moved to Friendship in 1858. In the late 1940s, construction of dams on the Wisconsin River created Castle Rock and Petenwell lakes, inundating the former Quincy community.",
+      "source": "Town of Quincy Comprehensive Plan — Community History",
+      "sourceUrl": "https://www.ncwrpc.org/wp-content/uploads/Quincy_Final_CompPlan_2022-r.pdf",
+      "lat": 43.87639,
+      "lng": -89.95611,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://en.wikipedia.org/wiki/Quincy_(ghost_town),_Wisconsin"
+    }
+  },
+  {
+    "youtubeId": "tUFy34bttIQ",
+    "filmTitle": "Title: Wisconsin's Incredible Concrete Army",
+    "format": "portrait",
+    "event": {
+      "id": "wisconsin-concrete-park",
+      "title": "Fred Smith's Wisconsin Concrete Park",
+      "location": "Wisconsin Concrete Park, south of Phillips, Wisconsin",
+      "year": "1948–1964",
+      "category": "Local History",
+      "summary": "Retired lumberjack Fred Smith built hundreds of concrete and mixed-media figures on his property, depicting animals, historical figures, local scenes and legends. The outdoor collection survives as a distinctive folk-art landscape.",
+      "source": "SPACES Archives — Fred Smith's Wisconsin Concrete Park",
+      "sourceUrl": "https://www.spacesarchives.org/explore/search-the-online-collection/fred-smiths-concrete-park/",
+      "lat": 45.67083,
+      "lng": -90.38861,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://en.wikipedia.org/wiki/Wisconsin_Concrete_Park"
+    }
+  },
+  {
+    "youtubeId": "8o_ln-6zErU",
+    "filmTitle": "Wisconsin's Oldest Golf Course Is Still Open!",
+    "format": "portrait",
+    "event": {
+      "id": "tuscumbia-green-lake",
+      "title": "Tuscumbia: Wisconsin's Oldest Golf Course",
+      "location": "Tuscumbia Golf Course, Green Lake, Wisconsin",
+      "year": "1896",
+      "category": "Sports",
+      "summary": "Established in 1896, Tuscumbia is identified by Travel Wisconsin as the state's oldest golf course, with a long tradition in the Green Lake resort community.",
+      "source": "Travel Wisconsin — Tuscumbia Golf Course",
+      "sourceUrl": "https://www.travelwisconsin.com/things-to-do/sports/golf/tuscumbia-golf-course",
+      "lat": 43.838909237007,
+      "lng": -88.94515737403,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://www.golf-info-guide.com/courses/wisconsin/green-lake/tuscumbia-country-club.html"
+    }
+  },
+  {
+    "youtubeId": "H6z8wO5pQbY",
+    "filmTitle": "The Day Wisconsin Went Communist | Mosinee, 1950 #Shorts",
+    "format": "portrait",
+    "event": {
+      "id": "mosinee-mock-takeover",
+      "title": "Mosinee's Mock Communist Takeover",
+      "location": "Mosinee, Wisconsin — community reference",
+      "year": "1950",
+      "category": "Local History",
+      "summary": "On May Day 1950, American Legion members staged a mock communist takeover in Mosinee to dramatize Cold War fears. The theatrical exercise caught nationwide attention. This pin represents the community rather than one exact scene.",
+      "source": "Richard M. Fried — Springtime for Stalin in Mosinee, Oxford Academic",
+      "sourceUrl": "https://academic.oup.com/book/47838/chapter-abstract/420458118",
+      "lat": 44.791709,
+      "lng": -89.705301,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://www.mosinee.wi.us/location"
+    }
+  },
+  {
+    "youtubeId": "Mwn8HNkMxJI",
+    "filmTitle": "The Birth of Skiing on Rib Mountain | Wisconsin History #Shorts",
+    "format": "portrait",
+    "event": {
+      "id": "rib-mountain-skiing",
+      "title": "The Birth of Skiing on Rib Mountain",
+      "location": "Rib Mountain ski area, near Wausau, Wisconsin",
+      "year": "1937",
+      "category": "Sports",
+      "summary": "Wisconsin dedicated part of Rib Mountain State Park to skiing in 1936. When the ski area opened in 1937, it was among the early North American ski areas; the historic stone chalet followed in 1939.",
+      "source": "Skiing Rib Mountain historical marker — Historical Marker Database",
+      "sourceUrl": "https://www.hmdb.org/m.asp?m=309951",
+      "lat": 44.92861,
+      "lng": -89.6825,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://en.wikipedia.org/wiki/Granite_Peak_Ski_Area"
+    }
+  },
+  {
+    "youtubeId": "HpBtaHV-vpA",
+    "filmTitle": "Wisconsin's First Skyscraper | Forgotten Wisconsin History",
+    "format": "portrait",
+    "event": {
+      "id": "pabst-building-milwaukee",
+      "title": "Milwaukee's First Skyscraper: The Pabst Building",
+      "location": "Former Pabst Building site, East Wisconsin Avenue, Milwaukee",
+      "year": "1891",
+      "category": "Architecture",
+      "summary": "The Pabst Building was a 14-story landmark completed in 1891. It was Milwaukee's first skyscraper and remained the city's tallest building until City Hall opened. It was demolished in 1981 and replaced on the site.",
+      "source": "Milwaukee County Historical Society — Pabst Building",
+      "sourceUrl": "https://www.milwaukeehistory.net/wp-content/uploads/2012/06/mkeinmin.pdf",
+      "lat": 43.03889,
+      "lng": -87.90944,
+      "locationAccuracy": "approximate",
+      "markerType": "history",
+      "locationSourceUrl": "https://en.wikipedia.org/wiki/Pabst_Building"
+    }
   }
 ]
