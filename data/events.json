@@ -14511,5 +14511,81 @@
     "locationAccuracy": "approximate",
     "markerType": "history",
     "locationSourceUrl": "https://en.wikipedia.org/wiki/Pabst_Building"
+  },
+  {
+    "id": "elk-centaur-stevens-point",
+    "title": "The Elk Centaur of Stevens Point",
+    "location": "Stevens Point Sculpture Park, Wisconsin",
+    "year": "Modern",
+    "category": "Local History",
+    "summary": "The city's sculpture park map identifies François Lelong's Elk Centaur as sculpture 17. The work combines human and elk forms and is displayed in the wooded Sculpture Park collection. The pin references the park rather than the exact sculpture.",
+    "source": "City of Stevens Point — Sculpture Park Map",
+    "sourceUrl": "https://stevenspoint.com/DocumentCenter/View/9020/Sculpture-Park-Map",
+    "lat": 44.54814,
+    "lng": -89.58557,
+    "locationAccuracy": "approximate",
+    "markerType": "history"
+  },
+  {
+    "id": "railroad-barges-la-crosse",
+    "title": "When Trains Crossed the Mississippi on Barges",
+    "location": "La Crosse, Wisconsin — approximate riverfront reference",
+    "year": "1870s",
+    "category": "Railroads",
+    "summary": "Before dedicated railroad bridges connected routes across the Mississippi River, ferry boats and barges could carry railcars across. A Wisconsin Historical Society photograph from about 1873 depicts railroad cars loaded on barges at La Crosse and the ferry Alex McGregor. This pin is a riverfront reference, not a verified historic landing.",
+    "source": "Wisconsin Historical Society — Sidewheel Packet in Harbor",
+    "sourceUrl": "https://www.wisconsinhistory.org/record/image/W012AZB/sidewheel-packet-in-harbor",
+    "lat": 43.813,
+    "lng": -91.251,
+    "locationAccuracy": "approximate",
+    "markerType": "history"
+  },
+  {
+    "id": "lake-forest-lost-city-madison",
+    "title": "Lake Forest: Madison's Lost Venice",
+    "location": "Lost City Forest, UW–Madison Arboretum, Wisconsin",
+    "year": "1916–1920s",
+    "category": "Lost Communities",
+    "summary": "Lake Forest was a planned residential development south of Lake Wingra that failed to materialize as intended. Remnants of the abandoned development, such as sidewalks and foundations, survive within today's Arboretum. The pin references the Lost City Forest area.",
+    "source": "Wisconsin Alumni Association — UW Mysteries, Secrets and Hidden Places",
+    "sourceUrl": "https://onwisconsin.uwalumni.com/uw-mysteries-secrets-and-hidden-places/",
+    "lat": 43.0423,
+    "lng": -89.419,
+    "locationAccuracy": "approximate",
+    "markerType": "history",
+    "locationSourceUrl": "https://www.atlasobscura.com/places/lost-city-forest"
+  },
+  {
+    "id": "billie-brownie-milwaukee",
+    "title": "Milwaukee's Billie the Brownie",
+    "location": "Vliet Street neighborhood, Milwaukee — approximate reference",
+    "year": "1927",
+    "category": "Local History",
+    "summary": "Billie the Brownie became a beloved Christmas-season character associated with Schuster's department stores beginning in 1927, and later appeared on radio. One surviving former Schuster's store stands at 1220 W. Vliet Street. The pin is a nearby neighborhood reference, not the precise historic storefront.",
+    "source": "OnMilwaukee — Billie the Brownie",
+    "sourceUrl": "https://onmilwaukee.com/articles/billiethebrownie",
+    "lat": 43.047116,
+    "lng": -87.931891,
+    "locationAccuracy": "approximate",
+    "markerType": "history",
+    "locationSourceUrl": "https://county.milwaukee.gov/EN/Parks/Explore/Find-a-Park",
+    "additionalSourceUrls": [
+      "https://city.milwaukee.gov/ImageLibrary/Groups/cityHPC/DesignatedReports/vticnf/Schusters_12th_St.pdf"
+    ]
+  },
+  {
+    "id": "milwaukee-clipper-historic-dock",
+    "title": "The Milwaukee Clipper and Its Lake Michigan Crossing",
+    "location": "Milwaukee waterfront — near the former East Erie Street dock",
+    "year": "1941",
+    "category": "Maritime History",
+    "summary": "The Milwaukee Clipper carried passengers and automobiles across Lake Michigan between Milwaukee and Muskegon. Its Milwaukee terminal was at 601 E. Erie Street. The pin marks the nearby waterfront, not the vessel's current location, which is in Muskegon, Michigan.",
+    "source": "Urban Milwaukee — Lost Milwaukee: The History of the Milwaukee Clipper",
+    "sourceUrl": "https://urbanmilwaukee.com/2019/10/03/lost-milwaukee-the-history-of-the-milwaukee-clipper/",
+    "lat": 43.02583,
+    "lng": -87.90184,
+    "locationAccuracy": "approximate",
+    "markerType": "maritime",
+    "locationSourceUrl": "https://mapcarta.com/W405200500"
   }
 ]
